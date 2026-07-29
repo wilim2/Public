@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Roberto Carlos Carrillo Duque - Diseño Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #e0e5ec;
+            --text-main: #37474f;
+            --text-dim: #78909c;
+            --accent-primary: #5c8df6; 
+            --sidebar-bg: #f0f3f7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            padding: 15mm 0;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background-color: var(--bg-color);
+            display: grid;
+            grid-template-columns: 32% 68%;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.1);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+            position: relative;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            background-color: var(--sidebar-bg);
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .photo-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+        }
+
+        .photo { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+
+        .light {
+            position: absolute;
+            width: 5px; height: 5px;
+            background: radial-gradient(circle, #ffffff, #eaeaea);
+            border-radius: 50%;
+            box-shadow: 0 0 6px #fff, 0 0 12px #fff;
+            animation: moveBorder 6s linear infinite;
+        }
+
+        @keyframes moveBorder {
+            0%   { top: 0; left: 0; }
+            25%  { top: 0; left: calc(100% - 5px); }
+            50%  { top: calc(100% - 5px); left: calc(100% - 5px); }
+            75%  { top: calc(100% - 5px); left: 0; }
+            100% { top: 0; left: 0; }
+        }
+
+        .sidebar-title {
+            font-size: 13px; font-weight: 700; margin: 25px 0 12px 0;
+            text-transform: uppercase; color: var(--text-main);
+            border-bottom: 2px solid var(--accent-primary);
+            display: inline-block; padding-bottom: 2px;
+        }
+
+        .contact-item {
+            font-size: 10.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; word-break: break-all;
+        }
+
+        .contact-item b { color: var(--accent-primary); font-size: 15px; min-width: 20px; text-align: center; }
+
+        .list-item {
+            font-size: 10.5px; margin-bottom: 8px; padding-left: 10px;
+            border-left: 2px solid var(--accent-primary);
+        }
+
+        /* BARRAS DE IDIOMA */
+        .skill-bar-container { margin-bottom: 12px; }
+        .skill-name { font-size: 10.5px; font-weight: 600; color: var(--text-main); display: flex; justify-content: space-between; }
+        .bar-bg { width: 100%; height: 6px; background: #d1d9e6; border-radius: 10px; margin-top: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--accent-primary); border-radius: 10px; }
+
+        /* --- MAIN CONTENT --- */
+        .main-content { padding: 35px 40px; background-color: var(--bg-color); }
+
+        .header { margin-bottom: 25px; text-align: center; }
+        .header-name { font-size: 22px; font-weight: 700; color: var(--accent-primary); text-transform: uppercase; }
+        .header-cargo { font-family: 'Roboto Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--text-dim); margin-top: 4px; }
+
+        .section { margin-bottom: 20px; }
+        .section-header {
+            font-size: 15px; font-weight: 700; margin-bottom: 12px;
+            text-transform: uppercase; display: flex; align-items: center;
+        }
+        .section-header::after { content: ''; height: 1px; flex-grow: 1; background: var(--accent-primary); margin-left: 15px; opacity: 0.2; }
+
+        .objectives-panel {
+            padding: 18px; border-radius: 18px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border-left: 5px solid var(--accent-primary);
+        }
+
+        .item {
+            margin-bottom: 12px; padding: 8px 15px;
+            border-left: 2px solid #d1d9e6;
+            transition: all 0.3s ease;
+        }
+
+        .item:hover {
+            border-left: 2px solid var(--accent-primary);
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(8px);
+            border-radius: 0 15px 15px 0;
+        }
+
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; }
+        .item-title { font-size: 13px; font-weight: 700; }
+        .item-date { font-family: 'Roboto Mono', monospace; font-size: 9px; color: var(--text-dim); font-weight: 700; }
+        .item-sub { font-size: 11.5px; color: var(--accent-primary); font-weight: 600; margin-bottom: 4px; }
+        .item-desc { font-size: 10.5px; color: var(--text-dim); line-height: 1.4; }
+        
+        .item-bullet-list {
+            list-style: none;
+            margin-top: 4px;
+        }
+        .item-bullet-list li {
+            font-size: 10.5px;
+            color: var(--text-dim);
+            line-height: 1.4;
+            position: relative;
+            padding-left: 12px;
+            margin-bottom: 4px;
+        }
+        .item-bullet-list li::before {
+            content: '•';
+            color: var(--accent-primary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- BOTÓN DE DESCARGA --- */
+        .btn-download {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(92, 141, 246, 0.3);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(92, 141, 246, 0.5);
+        }
+
+        /* --- AJUSTES DE IMPRESIÓN --- */
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body { 
+                padding: 0; 
+                margin: 0;
+                background: white; 
+            }
+            .page { 
+                box-shadow: none; 
+                border: none; 
+                border-radius: 0;
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+            }
+            .btn-download { display: none !important; }
+            .bar-fill, .objectives-panel, .sidebar { 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+<button class="btn-download" onclick="window.print()">
+    <span>📄</span> Descargar PDF
+</button>
+
+<div class="page">
+    <div class="sidebar">
+        <div class="photo-container">
+            <img src="duque.jpeg" class="photo" alt="Foto">
+            <div class="light"></div>
+        </div>
+        
+        <div class="sidebar-title">Contacto</div>
+        <div class="contact-item"><b>📧</b> <span>ccroberto.duque@gmail.com</span></div>
+        <div class="contact-item"><b>📞</b> <span>(899) 4223728</span></div>
+
+        <div class="sidebar-title">Idiomas</div>
+        <div class="skill-bar-container">
+            <div class="skill-name"><span>Español</span> <span>Nativo</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="skill-bar-container">
+            <div class="skill-name"><span>Inglés</span> <span>B1 Certificado</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div>
+        </div>
+
+        <div class="sidebar-title">Software</div>
+        <div class="list-item">SOLIDWORKS</div>
+        <div class="list-item">AutoCAD (2D)</div>
+        <div class="list-item">Paquetería Office</div>
+        <div class="list-item">PowerBI</div>
+
+        <div class="sidebar-title">Metodologías</div>
+        <div class="list-item">Lean Manufacturing</div>
+        <div class="list-item">Metodología 5's</div>
+        <div class="list-item">Just-in-Time</div>
+        <div class="list-item">Kaizen</div>
+
+        <div class="sidebar-title">Habilidades</div>
+        <div class="list-item">Resolución de problemas</div>
+        <div class="list-item">Trabajo en equipo</div>
+        <div class="list-item">Adaptabilidad</div>
+        <div class="list-item">Aprendizaje rápido</div>
+        <div class="list-item">Comunicación</div>
+        <div class="list-item">Actitud de servicio</div>
+    </div>
+
+    <div class="main-content">
+        <div class="header">
+            <div class="header-name">Roberto Carlos Carrillo Duque</div>
+            <div class="header-cargo">Ingeniero en Procesos y Operaciones Industriales</div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">Resumen</div>
+            <div class="objectives-panel">
+                <p style="font-size: 11.5px; line-height: 1.5; text-align: justify;">Ingeniero de Procesos y Operaciones Industriales en formación con experiencia en manufactura, mejora continua y diseño CAD. Especialista en la optimización de espacios mediante modelado en AutoCAD, auditorías 5's y gestión de inventarios. Enfocado en la competitividad organizacional y la resolución de problemas productivos.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">Experiencia Profesional</div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">COMMSCOPE</span>
+                    <span class="item-date">Marzo 2026 - Actual</span>
+                </div>
+                <div class="item-sub">Engineering Coop.</div>
+                <ul class="item-bullet-list">
+                    <li>Diseño CAD de equipos/piezas.</li>
+                    <li>Comprobación de especificaciones de dibujos contra equipos/piezas.</li>
+                    <li>Calibración de equipos de prueba de conectividad.</li>
+                    <li>Diseño de layouts de unidades de negocios.</li>
+                    <li>Análisis operacional de líneas de producción para su mejora continua.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">MIRSA: MANUFACTURA INSPECCIÓN Y RETRABAJO</span>
+                    <span class="item-date">Marzo 2025 - Diciembre 2025</span>
+                </div>
+                <div class="item-sub">Operador de Producción.</div>
+                <ul class="item-bullet-list">
+                    <li>Responsable de la fabricación de componentes plásticos con prensa neumática, asegurando el cumplimiento de las cuotas de producción y estándares de calidad.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">SPRINGS WINDOW FASHION</span>
+                    <span class="item-date">Mayo 2024 - Febrero 2025</span>
+                </div>
+                <div class="item-sub">Lean Manufacturing Intern.</div>
+                <ul class="item-bullet-list">
+                    <li>Diseño y modelado en SolidWorks de elementos ergonómicos y estructuras para el área de almacén.</li>
+                    <li>Ejecución de auditorías periódicas y capacitación del personal en la metodología 5's para mantener estándares.</li>
+                    <li>Diseño y actualización de formatos operativos para la documentación técnica y el control de flujos de trabajo en diversas áreas.</li>
+                    <li>Colaboración directa con diferentes departamentos para identificar cuellos de botella y proponer soluciones.</li>
+                </ul>
+            </div>
+
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">XB FULFILLMENTS</span>
+                    <span class="item-date">Enero 2023 - Febrero 2024</span>
+                </div>
+                <div class="item-sub">Auditor de Almacén e Inventarios.</div>
+                <ul class="item-bullet-list">
+                    <li>Inspección y validación de material entrante y saliente para garantizar el cumplimiento de los estándares de calidad y requerimientos.</li>
+                    <li>Supervisión y control de mercancía en sus tres etapas: recepción, proceso y salida.</li>
+                    <li>Aplicación de criterios técnicos para auditar la precisión del stock y minimizar discrepancias en el almacén.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">Educación</div>
+            <div class="item">
+                <div class="item-header">
+                    <span class="item-title">Ingeniería en Procesos y Operaciones Industriales</span>
+                    <span class="item-date">2022 - Actual</span>
+                </div>
+                <div class="item-sub">Universidad Tecnológica de Tamaulipas Norte</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
